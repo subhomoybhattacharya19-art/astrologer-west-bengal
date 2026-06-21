@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - Astrologer Benoy Krishna</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="nav-wrapper" style="max-width: 1600px; margin: 0 auto; padding: 0 30px; display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 15px;">
+                <span class="logo-icon" style="font-size: 3rem; color: var(--gold); line-height: 1;">卐</span>
+                <span class="logo-text" style="font-size: 1.1rem; line-height: 1.1; font-weight: 700; color: var(--white); font-family: 'Playfair Display', serif;">
+                    Benoy<br>Krishna<br>Bhattacharya<br>
+                    <small style="color: var(--gold); letter-spacing: 2px; font-size: 0.65rem; display: block; margin-top: 5px; font-family: 'Inter', sans-serif; font-weight: 500;">PREMIUM<br>ASTROLOGER</small>
+                </span>
+            </a>
+            <nav class="nav-menu">
+                <ul style="display: flex; gap: 18px; align-items: center; margin: 0; padding: 0;">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html" class="active">Shop</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-toggle" id="mobile-toggle">
+                <span></span><span></span><span></span>
+            </div>
+            <div class="nav-book-btn hidden-md" style="display: flex; align-items: center;">
+                <a href="https://wa.me/918777543916" style="display: inline-block; border: 1px solid var(--gold); padding: 12px 20px; color: var(--gold); font-size: 0.75rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; text-align: center; line-height: 1.3; border-radius: 4px; transition: var(--transition);">
+                    Book<br>Now
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main style="padding-top: 120px;" class="dark-bg">
+        <section class="section">
+            <div class="container layout-split" id="product-container">
+                <!-- Product content injected via JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for Checkout Details -->
+    <div id="checkoutModal" class="checkout-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h3 class="text-gold" style="margin-bottom: 20px;">Confirm Your Order</h3>
+            <p id="modal-product-name" style="margin-bottom: 20px; color: var(--white); font-weight: bold;"></p>
+            
+            <div class="widget-col" style="padding:0; margin-bottom: 15px;">
+                <label>Your Name</label>
+                <input type="text" id="custName" placeholder="Enter Full Name" style="background:var(--secondary); padding:10px; border-radius:4px;">
+            </div>
+            <div class="widget-col" style="padding:0; margin-bottom: 15px;">
+                <label>Phone / WhatsApp Number</label>
+                <input type="text" id="custPhone" placeholder="Enter Mobile No." style="background:var(--secondary); padding:10px; border-radius:4px;">
+            </div>
+            <div style="display:flex; gap:15px; margin-bottom:15px;">
+                <div class="widget-col" style="padding:0; flex:1;">
+                    <label>Date of Birth</label>
+                    <input type="text" id="custDOB" placeholder="DD/MM/YYYY" style="background:var(--secondary); padding:10px; border-radius:4px;">
+                </div>
+                <div class="widget-col" style="padding:0; flex:1;">
+                    <label>Time of Birth</label>
+                    <input type="text" id="custTime" placeholder="HH:MM AM/PM" style="background:var(--secondary); padding:10px; border-radius:4px;">
+                </div>
+            </div>
+            <div class="widget-col" style="padding:0; margin-bottom: 15px;">
+                <label>Place of Birth</label>
+                <input type="text" id="custPlace" placeholder="City, State" style="background:var(--secondary); padding:10px; border-radius:4px;">
+            </div>
+            <div class="widget-col" style="padding:0; margin-bottom: 20px;">
+                <label>Message (Optional)</label>
+                <input type="text" id="custMessage" placeholder="Any specific requirements?" style="background:var(--secondary); padding:10px; border-radius:4px;">
+            </div>
+            
+            <button onclick="submitOrder()" class="btn-solid" style="width:100%;">Proceed to WhatsApp</button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Astrologer Benoy Krishna Bhattacharya. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Extract Product ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('id');
+        const productContainer = document.getElementById('product-container');
+        
+        if (productId && typeof PRODUCTS !== 'undefined') {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (product) {
+                productContainer.innerHTML = `
+                    <div class="split-image fade-in visible">
+                        <div class="img-frame" style="height: 500px;">
+                            <img src="${product.image}" alt="${product.name}" style="width:100%; height:100%; object-fit:cover;">
+                        </div>
+                    </div>
+                    <div class="split-text fade-in visible">
+                        <span class="text-gold" style="text-transform: uppercase; letter-spacing: 2px; font-size: 0.85rem;">${product.category}</span>
+                        <h2 class="main-heading" style="margin-top: 10px; margin-bottom: 15px;">${product.name}</h2>
+                        <div class="price-tag" style="font-size: 2rem; margin-bottom: 20px;">${product.price}</div>
+                        <p style="font-size: 1.1rem; color: var(--text-light); margin-bottom: 30px;">${product.shortDesc}</p>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px;">
+                            <div><strong class="text-gold">Weight/Carat:</strong> <br>${product.weight}</div>
+                            <div><strong class="text-gold">Origin:</strong> <br>${product.origin}</div>
+                            <div><strong class="text-gold">Certification:</strong> <br>${product.certification}</div>
+                            <div><strong class="text-gold">Metal Suggestion:</strong> <br>${product.metal}</div>
+                            <div><strong class="text-gold">Best Day to Wear:</strong> <br>${product.bestDay}</div>
+                            <div style="grid-column: 1 / -1;"><strong class="text-gold">Mantra:</strong> <br><em>${product.mantra}</em></div>
+                        </div>
+
+                        <div style="background: var(--secondary); padding: 20px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05); margin-bottom: 30px;">
+                            <h4 style="color: var(--white); margin-bottom: 10px;">Who should wear it?</h4>
+                            <p style="font-size: 0.95rem;">${product.whoShouldWear}</p>
+                            
+                            <h4 style="color: var(--white); margin-top: 15px; margin-bottom: 10px;">Astrological Benefits</h4>
+                            <p style="font-size: 0.95rem;">${product.benefits}</p>
+                            
+                            <h4 style="color: var(--white); margin-top: 15px; margin-bottom: 10px;">Wearing Method</h4>
+                            <p style="font-size: 0.95rem;">${product.wearingMethod}</p>
+                        </div>
+                        
+                        <div style="background: rgba(255,153,51,0.1); padding: 15px; border-left: 3px solid var(--saffron); margin-bottom: 30px;">
+                            <p style="font-size: 0.85rem; color: var(--saffron);"><strong>Disclaimer:</strong> Please consult the astrologer before wearing any gemstone.</p>
+                        </div>
+
+                        <button onclick="openModal('${product.id}')" class="btn-solid" style="width: 100%; padding: 18px; font-size: 1.1rem;">Buy on WhatsApp</button>
+                    </div>
+                `;
+            } else {
+                productContainer.innerHTML = `<h2 class="text-gold">Product not found.</h2>`;
+            }
+        }
+    </script>
+</body>
+</html>

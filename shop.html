@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - Genuine Gemstones & Spiritual Products</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="nav-wrapper" style="max-width: 1600px; margin: 0 auto; padding: 0 30px; display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 15px;">
+                <span class="logo-icon" style="font-size: 3rem; color: var(--gold); line-height: 1;">卐</span>
+                <span class="logo-text" style="font-size: 1.1rem; line-height: 1.1; font-weight: 700; color: var(--white); font-family: 'Playfair Display', serif;">
+                    Benoy<br>Krishna<br>Bhattacharya<br>
+                    <small style="color: var(--gold); letter-spacing: 2px; font-size: 0.65rem; display: block; margin-top: 5px; font-family: 'Inter', sans-serif; font-weight: 500;">PREMIUM<br>ASTROLOGER</small>
+                </span>
+            </a>
+            <nav class="nav-menu">
+                <ul style="display: flex; gap: 18px; align-items: center; margin: 0; padding: 0;">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html" class="active">Shop</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-toggle" id="mobile-toggle">
+                <span></span><span></span><span></span>
+            </div>
+            <div class="nav-book-btn hidden-md" style="display: flex; align-items: center;">
+                <a href="https://wa.me/918777543916" style="display: inline-block; border: 1px solid var(--gold); padding: 12px 20px; color: var(--gold); font-size: 0.75rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; text-align: center; line-height: 1.3; border-radius: 4px; transition: var(--transition);">
+                    Book<br>Now
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main style="padding-top: 120px;">
+        <section class="section dark-bg">
+            <div class="container">
+                <div class="text-center mb-16 fade-in">
+                    <h2 class="sub-heading">卐 Divine Store</h2>
+                    <h3 class="main-heading">Spiritual Products & Gemstones</h3>
+                    <div class="divider"></div>
+                </div>
+                
+                <!-- Category Filter (Static for now, but UI shows options) -->
+                <div class="category-filter fade-in" style="display:flex; gap:15px; flex-wrap:wrap; justify-content:center; margin-bottom: 40px;">
+                    <button class="btn-solid" style="padding: 8px 20px;">All</button>
+                    <button class="btn-outline" style="padding: 8px 20px;">Gemstones</button>
+                    <button class="btn-outline" style="padding: 8px 20px;">Rudraksha</button>
+                    <button class="btn-outline" style="padding: 8px 20px;">Yantra</button>
+                </div>
+
+                <div class="luxury-grid" id="shop-grid">
+                    <!-- Products will be injected here via JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for Checkout Details -->
+    <div id="checkoutModal" class="checkout-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h3 class="text-gold" style="margin-bottom: 20px;">Confirm Your Order</h3>
+            <p id="modal-product-name" style="margin-bottom: 20px; color: var(--white); font-weight: bold;"></p>
+            
+            <div class="widget-col" style="padding:0; margin-bottom: 15px;">
+                <label>Your Name</label>
+                <input type="text" id="custName" placeholder="Enter Full Name" style="background:var(--secondary); padding:10px; border-radius:4px;">
+            </div>
+            <div class="widget-col" style="padding:0; margin-bottom: 15px;">
+                <label>Phone / WhatsApp Number</label>
+                <input type="text" id="custPhone" placeholder="Enter Mobile No." style="background:var(--secondary); padding:10px; border-radius:4px;">
+            </div>
+            <div style="display:flex; gap:15px; margin-bottom:15px;">
+                <div class="widget-col" style="padding:0; flex:1;">
+                    <label>Date of Birth</label>
+                    <input type="text" id="custDOB" placeholder="DD/MM/YYYY" style="background:var(--secondary); padding:10px; border-radius:4px;">
+                </div>
+                <div class="widget-col" style="padding:0; flex:1;">
+                    <label>Time of Birth</label>
+                    <input type="text" id="custTime" placeholder="HH:MM AM/PM" style="background:var(--secondary); padding:10px; border-radius:4px;">
+                </div>
+            </div>
+            <div class="widget-col" style="padding:0; margin-bottom: 15px;">
+                <label>Place of Birth</label>
+                <input type="text" id="custPlace" placeholder="City, State" style="background:var(--secondary); padding:10px; border-radius:4px;">
+            </div>
+            <div class="widget-col" style="padding:0; margin-bottom: 20px;">
+                <label>Message (Optional)</label>
+                <input type="text" id="custMessage" placeholder="Any specific requirements?" style="background:var(--secondary); padding:10px; border-radius:4px;">
+            </div>
+            
+            <button onclick="submitOrder()" class="btn-solid" style="width:100%;">Proceed to WhatsApp</button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Astrologer Benoy Krishna Bhattacharya. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Render Products on Shop Page
+        const shopGrid = document.getElementById('shop-grid');
+        if (shopGrid && typeof PRODUCTS !== 'undefined') {
+            PRODUCTS.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'lux-card fade-in';
+                card.style.height = 'auto';
+                card.innerHTML = `
+                    <div style="height: 250px; overflow:hidden;">
+                        <img src="${p.image}" alt="${p.name}" style="width:100%; height:100%; object-fit:cover; filter: brightness(0.8); transition: transform 0.5s;">
+                    </div>
+                    <div style="padding: 20px; background: var(--secondary);">
+                        <span style="color:var(--gold); font-size:0.75rem; text-transform:uppercase; letter-spacing:1px;">${p.category}</span>
+                        <h4 style="font-size:1.3rem; color:var(--white); margin: 10px 0;">${p.name}</h4>
+                        <p style="opacity:1; transform:none; margin-bottom:15px; font-size:0.9rem;">${p.shortDesc}</p>
+                        <div style="margin-bottom:20px;">
+                            <strong style="color:var(--gold); font-size:1.1rem;">${p.price}</strong><br>
+                            <span style="font-size:0.85rem; color:var(--text-light);">Weight: ${p.weight}</span>
+                        </div>
+                        <div style="display:flex; flex-direction:column; gap:10px;">
+                            <a href="product.html?id=${p.id}" class="btn-outline" style="text-align:center; padding: 10px;">View Details</a>
+                            <button onclick="openModal('${p.id}')" class="btn-solid" style="width:100%; padding: 10px;">Buy on WhatsApp</button>
+                        </div>
+                    </div>
+                `;
+                shopGrid.appendChild(card);
+            });
+        }
+    </script>
+</body>
+</html>
